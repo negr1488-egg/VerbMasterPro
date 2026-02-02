@@ -1,0 +1,3219 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VerbMaster Pro - Платформа для изучения неправильных глаголов</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <style>
+        /* === БАЗОВЫЕ СТИЛИ === */
+        :root {
+            --primary: #5e72e4;
+            --primary-dark: #324cdd;
+            --primary-light: #8290e9;
+            --secondary: #11cdef;
+            --success: #2dce89;
+            --success-dark: #1aae6f;
+            --warning: #fb6340;
+            --danger: #f5365c;
+            --info: #5e72e4;
+            --light: #f8f9fe;
+            --dark: #262b40;
+            --gray: #adb5bd;
+            --gray-light: #e9ecef;
+            
+            --group1: #825ee4;
+            --group2: #5e72e4;
+            --group3: #2dce89;
+            --group4: #f5365c;
+            --group5: #fb6340;
+            
+            --gradient-primary: linear-gradient(135deg, #5e72e4 0, #825ee4 100%);
+            --gradient-success: linear-gradient(135deg, #2dce89 0, #1aae6f 100%);
+            --gradient-warning: linear-gradient(135deg, #fb6340 0, #fbb140 100%);
+            --gradient-danger: linear-gradient(135deg, #f5365c 0, #f56036 100%);
+            --gradient-dark: linear-gradient(135deg, #262b40 0, #3f485f 100%);
+            
+            --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.05);
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 10px 40px rgba(0, 0, 0, 0.12);
+            --shadow-inner: inset 0 2px 4px 0 rgba(0, 0, 0, 0.06);
+            
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 20px;
+            --radius-2xl: 24px;
+            
+            --transition-fast: 150ms ease;
+            --transition: 300ms ease;
+            --transition-slow: 500ms ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+            min-height: 100vh;
+            color: var(--dark);
+            line-height: 1.6;
+            font-size: 16px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* === ТИПОГРАФИЯ === */
+        h1, h2, h3, h4, h5, h6 {
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        h1 { font-size: 2.5rem; }
+        h2 { font-size: 2rem; }
+        h3 { font-size: 1.5rem; }
+        h4 { font-size: 1.25rem; }
+        h5 { font-size: 1rem; }
+        h6 { font-size: 0.875rem; }
+
+        /* === КОМПОНЕНТЫ === */
+        .card {
+            background: white;
+            border-radius: var(--radius-xl);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            transition: all var(--transition);
+            border: 1px solid var(--gray-light);
+        }
+
+        .card:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-2px);
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: var(--radius-md);
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all var(--transition);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: var(--gradient-primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(94, 114, 228, 0.3);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .btn-success {
+            background: var(--gradient-success);
+            color: white;
+        }
+
+        .btn-danger {
+            background: var(--gradient-danger);
+            color: white;
+        }
+
+        .btn-lg {
+            padding: 16px 32px;
+            font-size: 18px;
+            border-radius: var(--radius-lg);
+        }
+
+        .btn-sm {
+            padding: 8px 16px;
+            font-size: 14px;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 6px 12px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 600;
+            gap: 4px;
+        }
+
+        .badge-primary {
+            background: rgba(94, 114, 228, 0.1);
+            color: var(--primary);
+        }
+
+        .badge-success {
+            background: rgba(45, 206, 137, 0.1);
+            color: var(--success);
+        }
+
+        .badge-warning {
+            background: rgba(251, 99, 64, 0.1);
+            color: var(--warning);
+        }
+
+        .badge-danger {
+            background: rgba(245, 54, 92, 0.1);
+            color: var(--danger);
+        }
+
+        /* === ШАПКА === */
+        header {
+            background: white;
+            border-radius: var(--radius-xl);
+            padding: 25px 30px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            background: var(--gradient-primary);
+            width: 60px;
+            height: 60px;
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 28px;
+            box-shadow: var(--shadow);
+        }
+
+        .logo-text h1 {
+            color: var(--dark);
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 5px;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .logo-text p {
+            color: var(--gray);
+            font-size: 14px;
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            padding: 8px 16px;
+            border-radius: var(--radius-lg);
+            transition: all var(--transition);
+        }
+
+        .user-profile:hover {
+            background: var(--light);
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 18px;
+        }
+
+        .user-info h4 {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .user-info p {
+            font-size: 12px;
+            color: var(--gray);
+        }
+
+        .user-stats {
+            display: flex;
+            gap: 15px;
+        }
+
+        .stat-badge {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--gray-light);
+            min-width: 120px;
+        }
+
+        .stat-badge i {
+            font-size: 20px;
+            color: var(--primary);
+        }
+
+        .stat-badge .value {
+            font-weight: 700;
+            font-size: 18px;
+            color: var(--dark);
+        }
+
+        .stat-badge .label {
+            font-size: 12px;
+            color: var(--gray);
+        }
+
+        /* === НАВИГАЦИЯ === */
+        .main-nav {
+            background: white;
+            border-radius: var(--radius-xl);
+            padding: 15px 30px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            padding-bottom: 5px;
+        }
+
+        .nav-tab {
+            padding: 12px 24px;
+            border: none;
+            background: none;
+            border-radius: var(--radius-md);
+            font-size: 16px;
+            font-weight: 500;
+            color: var(--gray);
+            cursor: pointer;
+            transition: all var(--transition);
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-tab:hover {
+            color: var(--primary);
+            background: rgba(94, 114, 228, 0.05);
+        }
+
+        .nav-tab.active {
+            background: var(--gradient-primary);
+            color: white;
+            box-shadow: var(--shadow);
+        }
+
+        .nav-tab .badge {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+
+        /* === ОСНОВНОЙ КОНТЕНТ === */
+        .content-area {
+            background: white;
+            border-radius: var(--radius-xl);
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+            min-height: 600px;
+            position: relative;
+        }
+
+        .mode-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .mode-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* === РЕЖИМ ОБУЧЕНИЯ === */
+        .learning-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .group-filter {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 10px 20px;
+            border: 2px solid var(--gray-light);
+            background: white;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .filter-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .filter-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .verbs-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .verbs-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .verb-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: 25px;
+            box-shadow: var(--shadow-sm);
+            border: 2px solid transparent;
+            transition: all var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .verb-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+        }
+
+        .verb-card.learned {
+            border-color: var(--success);
+        }
+
+        .verb-card.marked {
+            border-color: var(--warning);
+            background: linear-gradient(135deg, #fff8f6 0%, #fff0ed 100%);
+        }
+
+        .verb-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .verb-group-badge {
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 600;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .group1-badge { background: var(--group1); }
+        .group2-badge { background: var(--group2); }
+        .group3-badge { background: var(--group3); }
+        .group4-badge { background: var(--group4); }
+        .group5-badge { background: var(--group5); }
+
+        .verb-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .icon-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: none;
+            background: var(--light);
+            color: var(--gray);
+            cursor: pointer;
+            transition: all var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .icon-btn:hover {
+            background: var(--primary);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .icon-btn.active {
+            background: var(--warning);
+            color: white;
+        }
+
+        .verb-forms {
+            margin-bottom: 20px;
+        }
+
+        .verb-form-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+            padding: 12px;
+            background: var(--light);
+            border-radius: var(--radius-md);
+            transition: all var(--transition);
+        }
+
+        .verb-form-item:hover {
+            background: #eef1ff;
+        }
+
+        .verb-form-label {
+            width: 140px;
+            font-weight: 600;
+            color: var(--dark);
+            font-size: 14px;
+        }
+
+        .verb-form-value {
+            flex: 1;
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        .verb-translation {
+            color: var(--gray);
+            font-size: 14px;
+            margin-left: 10px;
+        }
+
+        .verb-example {
+            font-size: 14px;
+            color: var(--dark);
+            font-style: italic;
+            padding: 15px;
+            background: var(--light);
+            border-radius: var(--radius-md);
+            border-left: 4px solid var(--primary);
+            margin-top: 15px;
+            position: relative;
+        }
+
+        .verb-example::before {
+            content: '"';
+            position: absolute;
+            top: 5px;
+            left: 10px;
+            font-size: 24px;
+            color: var(--primary);
+            opacity: 0.3;
+        }
+
+        .verb-card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid var(--gray-light);
+        }
+
+        .verb-progress {
+            font-size: 12px;
+            color: var(--success);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .verb-difficulty {
+            display: flex;
+            gap: 2px;
+        }
+
+        .difficulty-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--gray-light);
+        }
+
+        .difficulty-dot.active {
+            background: var(--warning);
+        }
+
+        /* === ПАГИНАЦИЯ === */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-top: 30px;
+        }
+
+        .page-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-md);
+            border: 2px solid var(--gray-light);
+            background: white;
+            color: var(--dark);
+            cursor: pointer;
+            transition: all var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .page-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .page-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .page-btn.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* === ИГРОВОЙ РЕЖИМ === */
+        .game-container {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .game-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .game-stats {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .game-stat {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            min-width: 120px;
+            box-shadow: var(--shadow-sm);
+            border: 2px solid var(--light);
+            transition: all var(--transition);
+        }
+
+        .game-stat:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .game-stat .value {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .game-stat .label {
+            font-size: 14px;
+            color: var(--gray);
+        }
+
+        .game-timer {
+            background: var(--gradient-danger);
+            color: white;
+            padding: 15px 30px;
+            border-radius: var(--radius-lg);
+            font-size: 36px;
+            font-weight: 700;
+            box-shadow: var(--shadow);
+            min-width: 120px;
+        }
+
+        .game-instructions {
+            background: linear-gradient(135deg, var(--light) 0%, #eef1ff 100%);
+            border-radius: var(--radius-lg);
+            padding: 25px;
+            margin-bottom: 40px;
+            border-left: 5px solid var(--primary);
+            text-align: left;
+        }
+
+        .game-instructions h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* === ВЫБОР ОТВЕТА === */
+        .choice-game {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .game-question {
+            font-size: 24px;
+            margin-bottom: 40px;
+            color: var(--dark);
+            line-height: 1.4;
+        }
+
+        .game-answers {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        @media (max-width: 576px) {
+            .game-answers {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .answer-card {
+            background: white;
+            border: 2px solid var(--gray-light);
+            border-radius: var(--radius-lg);
+            padding: 25px;
+            cursor: pointer;
+            transition: all var(--transition);
+            text-align: center;
+            font-size: 18px;
+            font-weight: 500;
+        }
+
+        .answer-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+            border-color: var(--primary);
+        }
+
+        .answer-card.selected {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        .answer-card.correct {
+            background: var(--success);
+            color: white;
+            border-color: var(--success);
+        }
+
+        .answer-card.incorrect {
+            background: var(--danger);
+            color: white;
+            border-color: var(--danger);
+        }
+
+        /* === РЕЖИМ ТЕСТИРОВАНИЯ === */
+        .test-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .test-progress {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .progress-container {
+            flex: 1;
+            max-width: 400px;
+        }
+
+        .progress-bar {
+            height: 12px;
+            background: var(--gray-light);
+            border-radius: 6px;
+            overflow: hidden;
+            margin-bottom: 8px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--gradient-primary);
+            transition: width 0.5s ease;
+            border-radius: 6px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(
+                90deg,
+                transparent 0%,
+                rgba(255, 255, 255, 0.3) 50%,
+                transparent 100%
+            );
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .question-counter {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--dark);
+            background: var(--light);
+            padding: 10px 20px;
+            border-radius: 50px;
+        }
+
+        .question-card {
+            background: white;
+            border-radius: var(--radius-xl);
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+            border: 2px solid var(--light);
+        }
+
+        .question-text {
+            font-size: 24px;
+            margin-bottom: 40px;
+            color: var(--dark);
+            line-height: 1.5;
+            text-align: center;
+        }
+
+        .test-controls {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        /* === РЕЖИМ ПОВТОРЕНИЯ === */
+        .review-container {
+            padding: 20px;
+        }
+
+        .review-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .review-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .review-stat {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: 25px;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+            border: 2px solid var(--light);
+            transition: all var(--transition);
+        }
+
+        .review-stat:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        .review-stat i {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .review-stat .value {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .review-stat .label {
+            font-size: 14px;
+            color: var(--gray);
+        }
+
+        /* === СТАТИСТИКА === */
+        .stats-container {
+            background: white;
+            border-radius: var(--radius-xl);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: var(--light);
+            border-radius: var(--radius-lg);
+            padding: 25px;
+            text-align: center;
+            border: 2px solid #eef1ff;
+            transition: all var(--transition);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        .stat-card i {
+            font-size: 40px;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .stat-card .value {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        .stat-card .label {
+            font-size: 14px;
+            color: var(--gray);
+        }
+
+        /* === ДОСТИЖЕНИЯ === */
+        .achievements-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .achievement-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            box-shadow: var(--shadow-sm);
+            border: 2px solid transparent;
+            transition: all var(--transition);
+        }
+
+        .achievement-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        .achievement-card.locked {
+            opacity: 0.6;
+        }
+
+        .achievement-card.unlocked {
+            border-color: var(--success);
+        }
+
+        .achievement-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: var(--radius-md);
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+        }
+
+        .achievement-content {
+            flex: 1;
+        }
+
+        .achievement-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: var(--dark);
+        }
+
+        .achievement-description {
+            font-size: 14px;
+            color: var(--gray);
+            margin-bottom: 8px;
+        }
+
+        .achievement-progress {
+            height: 6px;
+            background: var(--gray-light);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .achievement-progress-bar {
+            height: 100%;
+            background: var(--success);
+            transition: width 0.5s ease;
+        }
+
+        /* === НАСТРОЙКИ === */
+        .settings-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .settings-group {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .setting-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--gray-light);
+        }
+
+        .setting-item:last-child {
+            border-bottom: none;
+        }
+
+        .setting-info h4 {
+            font-weight: 500;
+            margin-bottom: 5px;
+            color: var(--dark);
+        }
+
+        .setting-info p {
+            font-size: 14px;
+            color: var(--gray);
+        }
+
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 60px;
+            height: 34px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: var(--gray-light);
+            transition: .4s;
+            border-radius: 34px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 26px;
+            width: 26px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: var(--success);
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+
+        /* === УВЕДОМЛЕНИЯ === */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 20px 25px;
+            border-radius: var(--radius-lg);
+            color: white;
+            font-weight: 500;
+            box-shadow: var(--shadow-lg);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transform: translateX(150%);
+            transition: transform 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            max-width: 400px;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .notification.success {
+            background: var(--gradient-success);
+        }
+
+        .notification.error {
+            background: var(--gradient-danger);
+        }
+
+        .notification.warning {
+            background: var(--gradient-warning);
+        }
+
+        .notification.info {
+            background: var(--gradient-primary);
+        }
+
+        .notification i {
+            font-size: 24px;
+        }
+
+        /* === ЗАГРУЗЧИК === */
+        .loader {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            gap: 20px;
+            backdrop-filter: blur(5px);
+        }
+
+        .loader.show {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* === ФУТЕР === */
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: var(--gray);
+            font-size: 14px;
+            border-top: 1px solid var(--gray-light);
+            margin-top: 30px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 15px;
+        }
+
+        .footer-link {
+            color: var(--gray);
+            text-decoration: none;
+            transition: color var(--transition);
+        }
+
+        .footer-link:hover {
+            color: var(--primary);
+        }
+
+        /* === АДАПТИВНОСТЬ === */
+        @media (max-width: 1200px) {
+            .container {
+                padding: 15px;
+            }
+            
+            .verbs-container {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2rem; }
+            h2 { font-size: 1.75rem; }
+            h3 { font-size: 1.25rem; }
+            
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .user-menu {
+                flex-direction: column;
+                width: 100%;
+            }
+            
+            .user-stats {
+                width: 100%;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            
+            .stat-badge {
+                min-width: 100px;
+            }
+            
+            .content-area {
+                padding: 20px;
+            }
+            
+            .question-card {
+                padding: 25px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .verbs-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .game-stats {
+                justify-content: center;
+            }
+            
+            .game-stat {
+                min-width: 100px;
+                padding: 15px;
+            }
+            
+            .game-stat .value {
+                font-size: 24px;
+            }
+        }
+
+        /* === АНИМАЦИИ === */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(-100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .slide-in {
+            animation: slideIn 0.5s ease;
+        }
+
+        /* === УТИЛИТЫ === */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--gray);
+        }
+
+        .empty-state i {
+            font-size: 60px;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+
+        .hint {
+            background: var(--light);
+            border-left: 4px solid var(--info);
+            padding: 15px;
+            border-radius: 0 var(--radius-md) var(--radius-md) 0;
+            margin: 20px 0;
+            font-size: 14px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .hint i {
+            color: var(--info);
+            margin-top: 2px;
+        }
+
+        .tooltip {
+            position: relative;
+            display: inline-block;
+        }
+
+        .tooltip .tooltip-text {
+            visibility: hidden;
+            width: 200px;
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            border-radius: var(--radius-md);
+            padding: 10px;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            left: 50%;
+            transform: translateX(-50%);
+            opacity: 0;
+            transition: opacity 0.3s;
+            font-size: 12px;
+            box-shadow: var(--shadow);
+        }
+
+        .tooltip:hover .tooltip-text {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 3000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal.show {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: var(--radius-xl);
+            padding: 40px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-lg);
+            animation: slideIn 0.3s ease;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--gray);
+            cursor: pointer;
+            transition: color var(--transition);
+        }
+
+        .modal-close:hover {
+            color: var(--danger);
+        }
+    </style>
+</head>
+<body>
+    <!-- Загрузчик -->
+    <div class="loader" id="loader">
+        <div class="spinner"></div>
+        <div>Загрузка платформы...</div>
+    </div>
+
+    <!-- Уведомления -->
+    <div class="notification" id="notification">
+        <i class="fas fa-check"></i>
+        <span id="notification-text">Сообщение</span>
+    </div>
+
+    <!-- Модальное окно -->
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modal-title">Заголовок</h3>
+                <button class="modal-close" id="modal-close">&times;</button>
+            </div>
+            <div class="modal-body" id="modal-body">
+                Содержимое модального окна
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Шапка -->
+        <header>
+            <div class="header-content">
+                <a href="#" class="logo" onclick="switchMode('learn'); return false;">
+                    <div class="logo-icon">
+                        <i class="fas fa-fire"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1>VerbMaster Pro</h1>
+                        <p>Платформа для изучения неправильных глаголов</p>
+                    </div>
+                </a>
+                
+                <div class="user-menu">
+                    <div class="user-stats">
+                        <div class="stat-badge">
+                            <i class="fas fa-book-open"></i>
+                            <div>
+                                <div class="value" id="header-learned">0</div>
+                                <div class="label">Изучено</div>
+                            </div>
+                        </div>
+                        <div class="stat-badge">
+                            <i class="fas fa-trophy"></i>
+                            <div>
+                                <div class="value" id="header-streak">0</div>
+                                <div class="label">Серия</div>
+                            </div>
+                        </div>
+                        <div class="stat-badge">
+                            <i class="fas fa-chart-line"></i>
+                            <div>
+                                <div class="value" id="header-accuracy">0%</div>
+                                <div class="label">Точность</div>
+                            </div>
+                        </div>
+                        <div class="stat-badge">
+                            <i class="fas fa-clock"></i>
+                            <div>
+                                <div class="value" id="header-time">0</div>
+                                <div class="label">Минут</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="user-profile" onclick="showProfileModal()">
+                        <div class="user-avatar" id="user-avatar">U</div>
+                        <div class="user-info">
+                            <h4 id="username">Пользователь</h4>
+                            <p id="user-level">Уровень 1</p>
+                        </div>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Навигация -->
+        <nav class="main-nav">
+            <div class="nav-tabs">
+                <button class="nav-tab active" data-mode="learn" onclick="switchMode('learn')">
+                    <i class="fas fa-graduation-cap"></i> Обучение
+                </button>
+                <button class="nav-tab" data-mode="game" onclick="switchMode('game')">
+                    <i class="fas fa-gamepad"></i> Игры
+                </button>
+                <button class="nav-tab" data-mode="test" onclick="switchMode('test')">
+                    <i class="fas fa-clipboard-check"></i> Тесты
+                </button>
+                <button class="nav-tab" data-mode="review" onclick="switchMode('review')">
+                    <i class="fas fa-redo"></i> Повторение
+                </button>
+                <button class="nav-tab" data-mode="stats" onclick="switchMode('stats')">
+                    <i class="fas fa-chart-bar"></i> Статистика
+                </button>
+                <button class="nav-tab" data-mode="settings" onclick="switchMode('settings')">
+                    <i class="fas fa-cog"></i> Настройки
+                </button>
+            </div>
+        </nav>
+
+        <!-- Основной контент -->
+        <main class="content-area">
+            <!-- Режим обучения -->
+            <div id="learn-mode" class="mode-content active">
+                <div class="learning-header">
+                    <div>
+                        <h2>Изучение глаголов</h2>
+                        <p>Изучайте неправильные глаголы по группам</p>
+                    </div>
+                    <div class="group-filter">
+                        <button class="filter-btn active" data-group="all" onclick="filterVerbs('all')">
+                            <i class="fas fa-layer-group"></i> Все
+                        </button>
+                        <button class="filter-btn" data-group="group1" onclick="filterVerbs('group1')">
+                            <i class="fas fa-circle" style="color: var(--group1);"></i> A-A-A
+                        </button>
+                        <button class="filter-btn" data-group="group2" onclick="filterVerbs('group2')">
+                            <i class="fas fa-circle" style="color: var(--group2);"></i> A-B-B
+                        </button>
+                        <button class="filter-btn" data-group="group3" onclick="filterVerbs('group3')">
+                            <i class="fas fa-circle" style="color: var(--group3);"></i> A-B-C
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="verbs-container" id="verbs-container">
+                    <!-- Глаголы будут загружены через JS -->
+                </div>
+                
+                <div class="pagination" id="pagination">
+                    <!-- Пагинация будет создана через JS -->
+                </div>
+                
+                <div class="empty-state" id="no-verbs-message" style="display: none;">
+                    <i class="fas fa-search"></i>
+                    <h3>Глаголы не найдены</h3>
+                    <p>Попробуйте выбрать другую группу</p>
+                </div>
+            </div>
+
+            <!-- Игровой режим -->
+            <div id="game-mode" class="mode-content">
+                <div class="game-container">
+                    <div class="game-header">
+                        <div class="game-stats">
+                            <div class="game-stat">
+                                <div class="value" id="game-score">0</div>
+                                <div class="label">Очки</div>
+                            </div>
+                            <div class="game-stat">
+                                <div class="value" id="game-streak">0</div>
+                                <div class="label">Серия</div>
+                            </div>
+                            <div class="game-stat">
+                                <div class="value" id="game-lives">3</div>
+                                <div class="label">Жизни</div>
+                            </div>
+                            <div class="game-stat">
+                                <div class="value" id="game-round">1/5</div>
+                                <div class="label">Раунд</div>
+                            </div>
+                        </div>
+                        <div class="game-timer" id="game-timer">60</div>
+                    </div>
+                    
+                    <div class="game-instructions">
+                        <h3><i class="fas fa-info-circle"></i> Выберите тип игры</h3>
+                        <p>Испытайте свои знания в разных игровых форматах</p>
+                    </div>
+                    
+                    <div class="game-selector" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-bottom: 40px;">
+                        <div class="game-option card" onclick="selectGameType('choice')">
+                            <div style="text-align: center; padding: 20px;">
+                                <div style="font-size: 48px; color: var(--success); margin-bottom: 20px;">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                                <h3>Выбор ответа</h3>
+                                <p style="color: var(--gray); margin: 10px 0 20px;">Выберите правильный вариант</p>
+                                <div class="badge badge-success">Легкая</div>
+                            </div>
+                        </div>
+                        
+                        <div class="game-option card" onclick="selectGameType('speed')">
+                            <div style="text-align: center; padding: 20px;">
+                                <div style="font-size: 48px; color: var(--warning); margin-bottom: 20px;">
+                                    <i class="fas fa-bolt"></i>
+                                </div>
+                                <h3>Скоростной</h3>
+                                <p style="color: var(--gray); margin: 10px 0 20px;">Ответьте быстро и правильно</p>
+                                <div class="badge badge-warning">Сложная</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Игра "Выбор ответа" -->
+                    <div id="choice-game" style="display: none;">
+                        <div class="choice-game">
+                            <div class="game-question" id="choice-question">
+                                Вопрос загружается...
+                            </div>
+                            <div class="game-answers" id="choice-answers">
+                                <!-- Варианты ответов будут созданы через JS -->
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Игра "Скоростной режим" -->
+                    <div id="speed-game" style="display: none;">
+                        <div class="speed-game" style="text-align: center;">
+                            <div style="font-size: 72px; color: var(--danger); margin: 40px 0;" id="speed-timer">30</div>
+                            <div class="game-question" id="speed-question" style="margin-bottom: 60px;">
+                                Быстро выберите правильную форму!
+                            </div>
+                            <div class="game-answers" id="speed-answers">
+                                <!-- Варианты ответов будут созданы через JS -->
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="test-controls">
+                        <button class="btn btn-secondary btn-lg" id="back-to-menu" style="display: none;" onclick="showGameMenu()">
+                            <i class="fas fa-arrow-left"></i> Меню игр
+                        </button>
+                        <button class="btn btn-primary btn-lg" id="start-game" onclick="startGame()">
+                            <i class="fas fa-play"></i> Начать игру
+                        </button>
+                        <button class="btn btn-success btn-lg" id="check-game" style="display: none;" onclick="checkGame()">
+                            <i class="fas fa-check"></i> Проверить
+                        </button>
+                        <button class="btn btn-warning btn-lg" id="next-round" style="display: none;" onclick="nextRound()">
+                            <i class="fas fa-forward"></i> Далее
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Режим тестирования -->
+            <div id="test-mode" class="mode-content">
+                <div class="test-container">
+                    <div class="test-progress">
+                        <div class="progress-container">
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="test-progress" style="width: 0%"></div>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; font-size: 14px; color: var(--gray);">
+                                <span>Начало</span>
+                                <span id="progress-text">0%</span>
+                                <span>Завершение</span>
+                            </div>
+                        </div>
+                        <div class="question-counter">
+                            Вопрос <span id="current-question">1</span> из <span id="total-questions">10</span>
+                        </div>
+                    </div>
+                    
+                    <div class="question-card">
+                        <div class="question-text" id="test-question">
+                            Загрузка вопроса...
+                        </div>
+                        
+                        <div id="test-content">
+                            <!-- Содержимое теста будет загружено через JS -->
+                        </div>
+                        
+                        <div class="test-feedback" id="test-feedback" style="display: none; background: var(--light); padding: 15px; border-radius: var(--radius-md); margin-top: 20px;">
+                            <i class="fas fa-info-circle"></i>
+                            <span id="feedback-text"></span>
+                        </div>
+                    </div>
+                    
+                    <div class="test-controls">
+                        <button class="btn btn-primary btn-lg" id="start-test" onclick="startTest()">
+                            <i class="fas fa-play"></i> Начать тест
+                        </button>
+                        <button class="btn btn-success btn-lg" id="submit-answer" style="display: none;" onclick="submitAnswer()">
+                            <i class="fas fa-paper-plane"></i> Ответить
+                        </button>
+                        <button class="btn btn-warning btn-lg" id="next-question" style="display: none;" onclick="nextTestQuestion()">
+                            <i class="fas fa-arrow-right"></i> Далее
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Режим статистики -->
+            <div id="stats-mode" class="mode-content">
+                <div class="stats-container">
+                    <h2 style="margin-bottom: 10px;">Ваша статистика</h2>
+                    <p style="color: var(--gray); margin-bottom: 30px;">Отслеживайте свой прогресс в изучении неправильных глаголов</p>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <i class="fas fa-book-open"></i>
+                            <div class="value" id="stats-learned">0/50</div>
+                            <div class="label">Изучено глаголов</div>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-clock"></i>
+                            <div class="value" id="stats-time">0</div>
+                            <div class="label">Минут обучения</div>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-tasks"></i>
+                            <div class="value" id="stats-tests">0</div>
+                            <div class="label">Пройдено тестов</div>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-percentage"></i>
+                            <div class="value" id="stats-accuracy">0%</div>
+                            <div class="label">Общая точность</div>
+                        </div>
+                    </div>
+                    
+                    <div style="text-align: center; margin-top: 40px;">
+                        <button class="btn btn-primary" onclick="resetProgress()">
+                            <i class="fas fa-redo"></i> Сбросить прогресс
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Режим настроек -->
+            <div id="settings-mode" class="mode-content">
+                <div class="settings-container">
+                    <h2 style="margin-bottom: 30px;">Настройки</h2>
+                    
+                    <div class="settings-group">
+                        <h3 style="margin-bottom: 20px; color: var(--dark);">
+                            <i class="fas fa-user-cog"></i> Настройки профиля
+                        </h3>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4>Имя пользователя</h4>
+                                <p>Измените ваше отображаемое имя</p>
+                            </div>
+                            <div>
+                                <input type="text" id="username-input" style="padding: 10px; border: 2px solid var(--gray-light); border-radius: var(--radius-md); width: 200px;" value="Пользователь">
+                            </div>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4>Ежедневная цель</h4>
+                                <p>Количество глаголов для изучения в день</p>
+                            </div>
+                            <div>
+                                <select id="daily-goal" style="padding: 10px; border: 2px solid var(--gray-light); border-radius: var(--radius-md);">
+                                    <option value="5">5 глаголов</option>
+                                    <option value="10" selected>10 глаголов</option>
+                                    <option value="15">15 глаголов</option>
+                                    <option value="20">20 глаголов</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div style="display: flex; justify-content: center; gap: 20px; margin-top: 40px;">
+                        <button class="btn btn-primary" onclick="saveSettings()">
+                            <i class="fas fa-save"></i> Сохранить настройки
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Футер -->
+        <footer>
+            <div class="footer-links">
+                <a href="#" class="footer-link" onclick="switchMode('learn')">Обучение</a>
+                <a href="#" class="footer-link" onclick="switchMode('game')">Игры</a>
+                <a href="#" class="footer-link" onclick="switchMode('test')">Тесты</a>
+                <a href="#" class="footer-link" onclick="switchMode('stats')">Статистика</a>
+                <a href="#" class="footer-link" onclick="showAboutModal()">О программе</a>
+            </div>
+            <p>VerbMaster Pro &copy; 2024. Платформа для изучения неправильных глаголов английского языка.</p>
+        </footer>
+    </div>
+
+    <script>
+        // ===== БАЗА ДАННЫХ ГЛАГОЛОВ =====
+        const VERBS_DATABASE = {
+            group1: [ // Одинаковые формы (A-A-A)
+                {id: 1, infinitive: "cut", past: "cut", participle: "cut", translation: "резать", example: "He cut the paper with scissors.", group: "group1", difficulty: 1, frequency: 5},
+                {id: 2, infinitive: "put", past: "put", participle: "put", translation: "класть", example: "She put the book on the table.", group: "group1", difficulty: 1, frequency: 5},
+                {id: 3, infinitive: "set", past: "set", participle: "set", translation: "устанавливать", example: "They set the table for dinner.", group: "group1", difficulty: 2, frequency: 4},
+                {id: 4, infinitive: "hit", past: "hit", participle: "hit", translation: "ударять", example: "The ball hit the window.", group: "group1", difficulty: 1, frequency: 4},
+                {id: 5, infinitive: "hurt", past: "hurt", participle: "hurt", translation: "причинять боль", example: "My back hurts.", group: "group1", difficulty: 2, frequency: 3},
+                {id: 6, infinitive: "let", past: "let", participle: "let", translation: "позволять", example: "Let me help you.", group: "group1", difficulty: 1, frequency: 5},
+                {id: 7, infinitive: "shut", past: "shut", participle: "shut", translation: "закрывать", example: "Shut the door, please.", group: "group1", difficulty: 2, frequency: 4},
+                {id: 8, infinitive: "spread", past: "spread", participle: "spread", translation: "распространять", example: "She spread butter on the bread.", group: "group1", difficulty: 3, frequency: 3},
+                {id: 9, infinitive: "burst", past: "burst", participle: "burst", translation: "лопнуть", example: "The balloon burst loudly.", group: "group1", difficulty: 2, frequency: 2},
+                {id: 10, infinitive: "cost", past: "cost", participle: "cost", translation: "стоить", example: "This dress costs too much.", group: "group1", difficulty: 1, frequency: 4}
+            ],
+            group2: [ // Частичное изменение (A-B-B)
+                {id: 11, infinitive: "bring", past: "brought", participle: "brought", translation: "приносить", example: "She brought flowers to the party.", group: "group2", difficulty: 2, frequency: 5},
+                {id: 12, infinitive: "buy", past: "bought", participle: "bought", translation: "покупать", example: "I bought a new car yesterday.", group: "group2", difficulty: 1, frequency: 5},
+                {id: 13, infinitive: "catch", past: "caught", participle: "caught", translation: "ловить", example: "He caught the ball with one hand.", group: "group2", difficulty: 2, frequency: 4},
+                {id: 14, infinitive: "teach", past: "taught", participle: "taught", translation: "учить", example: "My father taught me how to swim.", group: "group2", difficulty: 2, frequency: 4},
+                {id: 15, infinitive: "think", past: "thought", participle: "thought", translation: "думать", example: "I thought about your proposal.", group: "group2", difficulty: 1, frequency: 5},
+                {id: 16, infinitive: "seek", past: "sought", participle: "sought", translation: "искать", example: "They sought help from experts.", group: "group2", difficulty: 3, frequency: 3},
+                {id: 17, infinitive: "fight", past: "fought", participle: "fought", translation: "бороться", example: "They fought for their rights.", group: "group2", difficulty: 2, frequency: 4},
+                {id: 18, infinitive: "lead", past: "led", participle: "led", translation: "вести", example: "He led the team to victory.", group: "group2", difficulty: 2, frequency: 4},
+                {id: 19, infinitive: "leave", past: "left", participle: "left", translation: "оставлять", example: "She left her keys at home.", group: "group2", difficulty: 1, frequency: 5},
+                {id: 20, infinitive: "lend", past: "lent", participle: "lent", translation: "одалживать", example: "Can you lend me some money?", group: "group2", difficulty: 2, frequency: 3},
+                {id: 21, infinitive: "build", past: "built", participle: "built", translation: "строить", example: "They built a new house.", group: "group2", difficulty: 2, frequency: 5},
+                {id: 22, infinitive: "send", past: "sent", participle: "sent", translation: "посылать", example: "I sent him an email yesterday.", group: "group2", difficulty: 1, frequency: 5},
+                {id: 23, infinitive: "spend", past: "spent", participle: "spent", translation: "тратить", example: "We spent the weekend at the beach.", group: "group2", difficulty: 1, frequency: 5},
+                {id: 24, infinitive: "lose", past: "lost", participle: "lost", translation: "терять", example: "I lost my wallet yesterday.", group: "group2", difficulty: 2, frequency: 4},
+                {id: 25, infinitive: "shoot", past: "shot", participle: "shot", translation: "стрелять", example: "He shot at the target.", group: "group2", difficulty: 2, frequency: 3}
+            ],
+            group3: [ // Полное изменение (A-B-C)
+                {id: 26, infinitive: "go", past: "went", participle: "gone", translation: "идти", example: "She went to the store an hour ago.", group: "group3", difficulty: 1, frequency: 5},
+                {id: 27, infinitive: "see", past: "saw", participle: "seen", translation: "видеть", example: "Have you seen my glasses?", group: "group3", difficulty: 1, frequency: 5},
+                {id: 28, infinitive: "take", past: "took", participle: "taken", translation: "брать", example: "He took the medicine after lunch.", group: "group3", difficulty: 1, frequency: 5},
+                {id: 29, infinitive: "write", past: "wrote", participle: "written", translation: "писать", example: "She wrote a letter to her friend.", group: "group3", difficulty: 2, frequency: 4},
+                {id: 30, infinitive: "begin", past: "began", participle: "begun", translation: "начинать", example: "The concert began at 8 PM.", group: "group3", difficulty: 2, frequency: 4},
+                {id: 31, infinitive: "break", past: "broke", participle: "broken", translation: "ломать", example: "He broke the vase accidentally.", group: "group3", difficulty: 2, frequency: 4},
+                {id: 32, infinitive: "choose", past: "chose", participle: "chosen", translation: "выбирать", example: "She chose the red dress.", group: "group3", difficulty: 3, frequency: 4},
+                {id: 33, infinitive: "drive", past: "drove", participle: "driven", translation: "водить", example: "He drove to work this morning.", group: "group3", difficulty: 2, frequency: 5},
+                {id: 34, infinitive: "eat", past: "ate", participle: "eaten", translation: "есть", example: "We ate dinner at 7 PM.", group: "group3", difficulty: 1, frequency: 5},
+                {id: 35, infinitive: "fall", past: "fell", participle: "fallen", translation: "падать", example: "Leaves fall in autumn.", group: "group3", difficulty: 2, frequency: 4},
+                {id: 36, infinitive: "forget", past: "forgot", participle: "forgotten", translation: "забывать", example: "I forgot to call him.", group: "group3", difficulty: 2, frequency: 4},
+                {id: 37, infinitive: "give", past: "gave", participle: "given", translation: "давать", example: "She gave me a present.", group: "group3", difficulty: 1, frequency: 5},
+                {id: 38, infinitive: "know", past: "knew", participle: "known", translation: "знать", example: "I've known him for years.", group: "group3", difficulty: 1, frequency: 5},
+                {id: 39, infinitive: "ring", past: "rang", participle: "rung", translation: "звонить", example: "The phone rang all morning.", group: "group3", difficulty: 2, frequency: 4},
+                {id: 40, infinitive: "speak", past: "spoke", participle: "spoken", translation: "говорить", example: "He spoke to the manager.", group: "group3", difficulty: 2, frequency: 5},
+                {id: 41, infinitive: "steal", past: "stole", participle: "stolen", translation: "воровать", example: "Someone stole my bicycle.", group: "group3", difficulty: 3, frequency: 3},
+                {id: 42, infinitive: "swim", past: "swam", participle: "swum", translation: "плавать", example: "We swam in the lake.", group: "group3", difficulty: 2, frequency: 4},
+                {id: 43, infinitive: "tear", past: "tore", participle: "torn", translation: "рвать", example: "She tore the paper in half.", group: "group3", difficulty: 2, frequency: 3},
+                {id: 44, infinitive: "wear", past: "wore", participle: "worn", translation: "носить", example: "He wore a suit to the interview.", group: "group3", difficulty: 2, frequency: 5},
+                {id: 45, infinitive: "blow", past: "blew", participle: "blown", translation: "дуть", example: "The wind blew all night.", group: "group3", difficulty: 3, frequency: 3},
+                {id: 46, infinitive: "draw", past: "drew", participle: "drawn", translation: "рисовать", example: "She drew a beautiful picture.", group: "group3", difficulty: 2, frequency: 4},
+                {id: 47, infinitive: "fly", past: "flew", participle: "flown", translation: "летать", example: "Birds fly south in winter.", group: "group3", difficulty: 2, frequency: 4},
+                {id: 48, infinitive: "grow", past: "grew", participle: "grown", translation: "расти", example: "Children grow so fast.", group: "group3", difficulty: 2, frequency: 4},
+                {id: 49, infinitive: "throw", past: "threw", participle: "thrown", translation: "бросать", example: "He threw the ball to me.", group: "group3", difficulty: 2, frequency: 4},
+                {id: 50, infinitive: "understand", past: "understood", participle: "understood", translation: "понимать", example: "I understood the lesson.", group: "group3", difficulty: 2, frequency: 5}
+            ]
+        };
+
+        // ===== СОСТОЯНИЕ ПРИЛОЖЕНИЯ =====
+        let appState = {
+            currentMode: 'learn',
+            currentGroup: 'all',
+            currentPage: 1,
+            verbsPerPage: 9,
+            gameState: {
+                active: false,
+                type: 'choice',
+                score: 0,
+                streak: 0,
+                lives: 3,
+                timer: 60,
+                timerInterval: null,
+                currentRound: 1,
+                totalRounds: 10,
+                currentVerb: null,
+                selectedAnswer: null,
+                correctAnswer: null
+            },
+            testState: {
+                active: false,
+                currentQuestion: 0,
+                totalQuestions: 15,
+                questions: [],
+                score: 0,
+                selectedAnswer: null,
+                testType: 'mixed' // mixed, translation, forms, sentences
+            }
+        };
+
+        // ===== ДАННЫЕ ПОЛЬЗОВАТЕЛЯ =====
+        let userData = {
+            username: "Пользователь",
+            learnedVerbs: [],
+            markedVerbs: [],
+            totalTime: 0,
+            totalTests: 0,
+            totalGames: 0,
+            correctAnswers: 0,
+            totalAnswers: 0,
+            dailyGoal: 10,
+            level: 1,
+            experience: 0,
+            streakDays: 0,
+            lastActive: null
+        };
+
+        // ===== ИНИЦИАЛИЗАЦИЯ =====
+        document.addEventListener('DOMContentLoaded', function() {
+            loadUserData();
+            initApp();
+            setupEventListeners();
+            renderVerbs();
+            updateUI();
+            updateTestTypeSelector();
+        });
+
+        function initApp() {
+            showLoader();
+            setTimeout(() => {
+                hideLoader();
+                showNotification('Добро пожаловать в VerbMaster Pro!', 'info');
+            }, 1000);
+        }
+
+        function showLoader() {
+            document.getElementById('loader').classList.add('show');
+        }
+
+        function hideLoader() {
+            document.getElementById('loader').classList.remove('show');
+        }
+
+        function showNotification(message, type = 'info') {
+            const notification = document.getElementById('notification');
+            const text = document.getElementById('notification-text');
+            
+            notification.className = `notification ${type} show`;
+            text.textContent = message;
+            
+            const icon = notification.querySelector('i');
+            switch(type) {
+                case 'success': icon.className = 'fas fa-check-circle'; break;
+                case 'error': icon.className = 'fas fa-times-circle'; break;
+                case 'warning': icon.className = 'fas fa-exclamation-triangle'; break;
+                default: icon.className = 'fas fa-info-circle';
+            }
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        function showModal(title, content) {
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-body').innerHTML = content;
+            document.getElementById('modal').classList.add('show');
+        }
+
+        function hideModal() {
+            document.getElementById('modal').classList.remove('show');
+        }
+
+        function showProfileModal() {
+            const accuracy = userData.totalAnswers > 0 
+                ? Math.round((userData.correctAnswers / userData.totalAnswers) * 100)
+                : 0;
+                
+            showModal('Профиль пользователя', `
+                <div style="text-align: center; padding: 20px 0;">
+                    <div style="font-size: 72px; color: var(--primary); margin-bottom: 20px;">
+                        <div class="user-avatar" style="width: 80px; height: 80px; font-size: 32px; margin: 0 auto 20px;">
+                            ${userData.username.charAt(0).toUpperCase()}
+                        </div>
+                    </div>
+                    <h3 style="margin-bottom: 5px;">${userData.username}</h3>
+                    <p style="color: var(--gray); margin-bottom: 30px;">Уровень ${userData.level}</p>
+                    
+                    <div style="background: var(--light); padding: 25px; border-radius: var(--radius-lg); margin-bottom: 30px;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                            <span>Опыт:</span>
+                            <span style="font-weight: 600;">${userData.experience}/100</span>
+                        </div>
+                        <div style="height: 10px; background: var(--gray-light); border-radius: 5px; overflow: hidden;">
+                            <div style="height: 100%; width: ${(userData.experience / 100) * 100}%; background: var(--primary);"></div>
+                        </div>
+                    </div>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; text-align: left;">
+                        <div>
+                            <div style="font-size: 12px; color: var(--gray); margin-bottom: 5px;">Изучено глаголов</div>
+                            <div style="font-weight: 600;">${userData.learnedVerbs.length}/50</div>
+                        </div>
+                        <div>
+                            <div style="font-size: 12px; color: var(--gray); margin-bottom: 5px;">Точность</div>
+                            <div style="font-weight: 600;">${accuracy}%</div>
+                        </div>
+                        <div>
+                            <div style="font-size: 12px; color: var(--gray); margin-bottom: 5px;">Тесты</div>
+                            <div style="font-weight: 600;">${userData.totalTests}</div>
+                        </div>
+                        <div>
+                            <div style="font-size: 12px; color: var(--gray); margin-bottom: 5px;">Игры</div>
+                            <div style="font-weight: 600;">${userData.totalGames}</div>
+                        </div>
+                    </div>
+                </div>
+            `);
+        }
+
+        function showAboutModal() {
+            showModal('О программе', `
+                <div style="text-align: center; padding: 20px 0;">
+                    <div style="font-size: 72px; color: var(--primary); margin-bottom: 20px;">
+                        <i class="fas fa-fire"></i>
+                    </div>
+                    <h3 style="margin-bottom: 10px;">VerbMaster Pro</h3>
+                    <p style="color: var(--gray); margin-bottom: 30px;">Версия 1.0.0</p>
+                    
+                    <div style="background: var(--light); padding: 25px; border-radius: var(--radius-lg); margin-bottom: 30px; text-align: left;">
+                        <h4 style="margin-bottom: 15px; color: var(--dark);">
+                            <i class="fas fa-info-circle"></i> Описание
+                        </h4>
+                        <p style="margin-bottom: 15px;">
+                            VerbMaster Pro - это платформа для изучения неправильных глаголов английского языка.
+                            База данных содержит 50 самых важных неправильных глаголов.
+                        </p>
+                        <p>
+                            Приложение включает в себя режимы обучения, игры, тестирования, статистику и настройки.
+                        </p>
+                    </div>
+                    
+                    <div style="color: var(--gray); font-size: 12px;">
+                        © 2024 VerbMaster Pro. Все права защищены.
+                    </div>
+                </div>
+            `);
+        }
+
+        // ===== УПРАВЛЕНИЕ ДАННЫМИ =====
+        function loadUserData() {
+            const saved = localStorage.getItem('verbMasterData');
+            if (saved) {
+                try {
+                    const parsed = JSON.parse(saved);
+                    Object.assign(userData, parsed);
+                    
+                    // Проверяем дату последней активности
+                    const today = new Date().toDateString();
+                    if (userData.lastActive !== today) {
+                        userData.lastActive = today;
+                        saveUserData();
+                    }
+                } catch (e) {
+                    console.error('Ошибка загрузки данных:', e);
+                }
+            }
+        }
+
+        function saveUserData() {
+            userData.lastActive = new Date().toDateString();
+            localStorage.setItem('verbMasterData', JSON.stringify(userData));
+        }
+
+        function resetProgress() {
+            if (confirm('Вы уверены, что хотите сбросить весь прогресс?')) {
+                userData = {
+                    username: "Пользователь",
+                    learnedVerbs: [],
+                    markedVerbs: [],
+                    totalTime: 0,
+                    totalTests: 0,
+                    totalGames: 0,
+                    correctAnswers: 0,
+                    totalAnswers: 0,
+                    dailyGoal: 10,
+                    level: 1,
+                    experience: 0,
+                    streakDays: 0,
+                    lastActive: new Date().toDateString()
+                };
+                saveUserData();
+                updateUI();
+                renderVerbs();
+                showNotification('Прогресс сброшен', 'success');
+            }
+        }
+
+        // ===== ОБРАБОТЧИКИ СОБЫТИЙ =====
+        function setupEventListeners() {
+            // Модальное окно
+            document.getElementById('modal-close').addEventListener('click', hideModal);
+            document.getElementById('modal').addEventListener('click', function(e) {
+                if (e.target === this) hideModal();
+            });
+            
+            // Настройки
+            document.getElementById('username-input').addEventListener('input', function() {
+                userData.username = this.value;
+                saveUserData();
+                updateUI();
+            });
+            
+            document.getElementById('daily-goal').addEventListener('change', function() {
+                userData.dailyGoal = parseInt(this.value);
+                saveUserData();
+            });
+            
+            // Выбор типа теста
+            const testTypeSelect = document.createElement('select');
+            testTypeSelect.id = 'test-type-select';
+            testTypeSelect.innerHTML = `
+                <option value="mixed">Смешанный тест</option>
+                <option value="translation">Перевод</option>
+                <option value="forms">Формы глаголов</option>
+                <option value="sentences">Предложения</option>
+            `;
+            testTypeSelect.style.padding = '10px';
+            testTypeSelect.style.border = '2px solid var(--gray-light)';
+            testTypeSelect.style.borderRadius = 'var(--radius-md)';
+            testTypeSelect.style.marginLeft = '20px';
+            
+            const testControls = document.querySelector('#test-mode .test-progress');
+            testControls.appendChild(testTypeSelect);
+            
+            testTypeSelect.addEventListener('change', function() {
+                appState.testState.testType = this.value;
+            });
+        }
+
+        function updateTestTypeSelector() {
+            const testTypeSelect = document.getElementById('test-type-select');
+            if (testTypeSelect) {
+                testTypeSelect.value = appState.testState.testType;
+            }
+        }
+
+        // ===== УПРАВЛЕНИЕ РЕЖИМАМИ =====
+        function switchMode(mode) {
+            appState.currentMode = mode;
+            
+            // Обновление активных вкладок
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.classList.remove('active');
+                if (tab.dataset.mode === mode) {
+                    tab.classList.add('active');
+                }
+            });
+            
+            // Скрытие всех режимов
+            document.querySelectorAll('.mode-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // Показ выбранного режима
+            document.getElementById(`${mode}-mode`).classList.add('active');
+            
+            // Инициализация режима
+            switch(mode) {
+                case 'learn':
+                    renderVerbs();
+                    break;
+                case 'game':
+                    initGameMode();
+                    break;
+                case 'test':
+                    initTestMode();
+                    break;
+            }
+        }
+
+        // ===== РЕЖИМ ОБУЧЕНИЯ =====
+        function filterVerbs(group) {
+            appState.currentGroup = group;
+            appState.currentPage = 1;
+            
+            // Обновление активных кнопок фильтра
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.dataset.group === group) {
+                    btn.classList.add('active');
+                }
+            });
+            
+            renderVerbs();
+            updatePagination();
+        }
+
+        function getAllVerbs() {
+            return Object.values(VERBS_DATABASE).flat();
+        }
+
+        function getFilteredVerbs() {
+            if (appState.currentGroup === 'all') {
+                return getAllVerbs();
+            } else {
+                return VERBS_DATABASE[appState.currentGroup] || [];
+            }
+        }
+
+        function getGroupName(group) {
+            const names = {
+                'group1': 'A-A-A',
+                'group2': 'A-B-B',
+                'group3': 'A-B-C'
+            };
+            return names[group] || group;
+        }
+
+        function getGroupIcon(group) {
+            const icons = {
+                'group1': 'fa-equals',
+                'group2': 'fa-code-branch',
+                'group3': 'fa-sitemap'
+            };
+            return icons[group] || 'fa-question';
+        }
+
+        function getDifficultyStars(difficulty) {
+            let stars = '';
+            for (let i = 1; i <= 3; i++) {
+                stars += `<span class="difficulty-dot ${i <= difficulty ? 'active' : ''}"></span>`;
+            }
+            return stars;
+        }
+
+        function renderVerbs() {
+            const container = document.getElementById('verbs-container');
+            const verbs = getFilteredVerbs();
+            const startIndex = (appState.currentPage - 1) * appState.verbsPerPage;
+            const endIndex = startIndex + appState.verbsPerPage;
+            const pageVerbs = verbs.slice(startIndex, endIndex);
+            
+            if (pageVerbs.length === 0) {
+                document.getElementById('no-verbs-message').style.display = 'block';
+                container.innerHTML = '';
+                return;
+            }
+            
+            document.getElementById('no-verbs-message').style.display = 'none';
+            
+            container.innerHTML = pageVerbs.map(verb => {
+                const isLearned = userData.learnedVerbs.includes(verb.id);
+                const isMarked = userData.markedVerbs.includes(verb.id);
+                const difficultyStars = getDifficultyStars(verb.difficulty);
+                
+                return `
+                    <div class="verb-card ${isLearned ? 'learned' : ''} ${isMarked ? 'marked' : ''}" data-id="${verb.id}">
+                        <div class="verb-card-header">
+                            <div class="verb-group-badge ${verb.group}-badge">
+                                <i class="fas ${getGroupIcon(verb.group)}"></i>
+                                ${getGroupName(verb.group)}
+                            </div>
+                            <div class="verb-actions">
+                                <button class="icon-btn ${isMarked ? 'active' : ''}" onclick="toggleMarkVerb(${verb.id}, this)" title="${isMarked ? 'Убрать из сложных' : 'Добавить в сложные'}">
+                                    <i class="fas fa-star"></i>
+                                </button>
+                                <button class="icon-btn" onclick="markAsLearned(${verb.id}, this)" title="${isLearned ? 'Уже изучен' : 'Отметить как изученный'}">
+                                    <i class="fas ${isLearned ? 'fa-check-double' : 'fa-check'}"></i>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="verb-forms">
+                            <div class="verb-form-item">
+                                <div class="verb-form-label">Infinitive:</div>
+                                <div class="verb-form-value">
+                                    <strong>${verb.infinitive}</strong>
+                                    <span class="verb-translation">${verb.translation}</span>
+                                </div>
+                            </div>
+                            <div class="verb-form-item">
+                                <div class="verb-form-label">Past Simple:</div>
+                                <div class="verb-form-value">${verb.past}</div>
+                            </div>
+                            <div class="verb-form-item">
+                                <div class="verb-form-label">Past Participle:</div>
+                                <div class="verb-form-value">${verb.participle}</div>
+                            </div>
+                        </div>
+                        
+                        <div class="verb-example">
+                            ${verb.example}
+                        </div>
+                        
+                        <div class="verb-card-footer">
+                            <div class="verb-difficulty">
+                                ${difficultyStars}
+                            </div>
+                            <div class="verb-progress">
+                                <i class="fas fa-chart-line"></i>
+                                Частота: ${'★'.repeat(verb.frequency)}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            
+            updatePagination();
+        }
+
+        function updatePagination() {
+            const container = document.getElementById('pagination');
+            const totalVerbs = getFilteredVerbs().length;
+            const totalPages = Math.ceil(totalVerbs / appState.verbsPerPage);
+            
+            if (totalPages <= 1) {
+                container.innerHTML = '';
+                return;
+            }
+            
+            let html = '';
+            
+            // Кнопка "Назад"
+            html += `
+                <button class="page-btn ${appState.currentPage === 1 ? 'disabled' : ''}" 
+                        onclick="changePage(${appState.currentPage - 1})" ${appState.currentPage === 1 ? 'disabled' : ''}>
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+            `;
+            
+            // Номера страниц
+            const maxPagesToShow = 5;
+            let startPage = Math.max(1, appState.currentPage - Math.floor(maxPagesToShow / 2));
+            let endPage = Math.min(totalPages, startPage + maxPagesToShow - 1);
+            
+            if (endPage - startPage + 1 < maxPagesToShow) {
+                startPage = Math.max(1, endPage - maxPagesToShow + 1);
+            }
+            
+            for (let i = startPage; i <= endPage; i++) {
+                html += `
+                    <button class="page-btn ${i === appState.currentPage ? 'active' : ''}" 
+                            onclick="changePage(${i})">
+                        ${i}
+                    </button>
+                `;
+            }
+            
+            // Кнопка "Вперед"
+            html += `
+                <button class="page-btn ${appState.currentPage === totalPages ? 'disabled' : ''}" 
+                        onclick="changePage(${appState.currentPage + 1})" ${appState.currentPage === totalPages ? 'disabled' : ''}>
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            `;
+            
+            container.innerHTML = html;
+        }
+
+        function changePage(page) {
+            const totalVerbs = getFilteredVerbs().length;
+            const totalPages = Math.ceil(totalVerbs / appState.verbsPerPage);
+            
+            if (page < 1 || page > totalPages) return;
+            
+            appState.currentPage = page;
+            renderVerbs();
+        }
+
+        function toggleMarkVerb(verbId, button) {
+            const index = userData.markedVerbs.indexOf(verbId);
+            
+            if (index === -1) {
+                userData.markedVerbs.push(verbId);
+                button.classList.add('active');
+                button.closest('.verb-card').classList.add('marked');
+                showNotification('Глагол добавлен в сложные', 'warning');
+            } else {
+                userData.markedVerbs.splice(index, 1);
+                button.classList.remove('active');
+                button.closest('.verb-card').classList.remove('marked');
+                showNotification('Глагол убран из сложных', 'success');
+            }
+            
+            saveUserData();
+        }
+
+        function markAsLearned(verbId, button) {
+            if (!userData.learnedVerbs.includes(verbId)) {
+                userData.learnedVerbs.push(verbId);
+                button.innerHTML = '<i class="fas fa-check-double"></i>';
+                button.style.background = 'var(--success)';
+                button.style.color = 'white';
+                
+                // Добавление опыта
+                addExperience(10);
+                
+                showNotification('Глагол изучен! +10 опыта', 'success');
+                
+                // Анимация
+                button.closest('.verb-card').classList.add('learned');
+                button.closest('.verb-card').classList.add('animate__animated', 'animate__pulse');
+                setTimeout(() => {
+                    button.closest('.verb-card').classList.remove('animate__animated', 'animate__pulse');
+                }, 1000);
+                
+                saveUserData();
+                updateUI();
+            }
+        }
+
+        function addExperience(amount) {
+            userData.experience += amount;
+            
+            // Проверка повышения уровня
+            while (userData.experience >= 100) {
+                userData.experience -= 100;
+                userData.level++;
+                showNotification(`Поздравляем! Вы достигли уровня ${userData.level}!`, 'success');
+            }
+            
+            saveUserData();
+            updateUI();
+        }
+
+        // ===== ИГРОВОЙ РЕЖИМ =====
+        function initGameMode() {
+            showGameMenu();
+            updateGameUI();
+        }
+
+        function showGameMenu() {
+            document.getElementById('choice-game').style.display = 'none';
+            document.getElementById('speed-game').style.display = 'none';
+            document.querySelector('.game-selector').style.display = 'grid';
+            document.getElementById('back-to-menu').style.display = 'none';
+            document.getElementById('start-game').style.display = 'inline-flex';
+            document.getElementById('check-game').style.display = 'none';
+            document.getElementById('next-round').style.display = 'none';
+            
+            resetGameState();
+        }
+
+        function selectGameType(type) {
+            appState.gameState.type = type;
+            
+            document.querySelector('.game-selector').style.display = 'none';
+            document.getElementById('back-to-menu').style.display = 'inline-flex';
+            
+            document.getElementById('choice-game').style.display = type === 'choice' ? 'block' : 'none';
+            document.getElementById('speed-game').style.display = type === 'speed' ? 'block' : 'none';
+            
+            // Обновить инструкции
+            const instructions = document.querySelector('.game-instructions h3');
+            const description = document.querySelector('.game-instructions p');
+            
+            switch(type) {
+                case 'choice':
+                    instructions.innerHTML = '<i class="fas fa-check-circle"></i> Игра "Выбор ответа"';
+                    description.textContent = 'Выберите правильный вариант из предложенных. 10 раундов!';
+                    break;
+                case 'speed':
+                    instructions.innerHTML = '<i class="fas fa-bolt"></i> Игра "Скоростной режим"';
+                    description.textContent = 'Отвечайте как можно быстрее! 30 секунд на игру!';
+                    break;
+            }
+            
+            appState.gameState.totalRounds = type === 'speed' ? 999 : 10;
+            appState.gameState.timer = type === 'speed' ? 30 : 60;
+        }
+
+        function resetGameState() {
+            appState.gameState = {
+                active: false,
+                type: appState.gameState.type || 'choice',
+                score: 0,
+                streak: 0,
+                lives: 3,
+                timer: appState.gameState.type === 'speed' ? 30 : 60,
+                timerInterval: null,
+                currentRound: 1,
+                totalRounds: appState.gameState.type === 'speed' ? 999 : 10,
+                currentVerb: null,
+                selectedAnswer: null,
+                correctAnswer: null
+            };
+        }
+
+        function startGame() {
+            if (appState.gameState.active) return;
+            
+            appState.gameState.active = true;
+            
+            // Обновление UI
+            document.getElementById('start-game').style.display = 'none';
+            document.getElementById('check-game').style.display = 'inline-flex';
+            
+            // Запуск таймера
+            startGameTimer();
+            
+            // Создание первого раунда
+            createGameRound();
+            
+            showNotification('Игра началась!', 'info');
+        }
+
+        function startGameTimer() {
+            if (appState.gameState.timerInterval) {
+                clearInterval(appState.gameState.timerInterval);
+            }
+            
+            appState.gameState.timerInterval = setInterval(() => {
+                appState.gameState.timer--;
+                
+                if (appState.gameState.type === 'speed') {
+                    document.getElementById('speed-timer').textContent = appState.gameState.timer;
+                } else {
+                    document.getElementById('game-timer').textContent = appState.gameState.timer;
+                }
+                
+                // Визуальная индикация времени
+                if (appState.gameState.timer <= 10) {
+                    if (appState.gameState.type === 'speed') {
+                        document.getElementById('speed-timer').style.color = 'var(--danger)';
+                        document.getElementById('speed-timer').classList.add('pulse');
+                    } else {
+                        document.getElementById('game-timer').style.background = 'var(--gradient-danger)';
+                        document.getElementById('game-timer').classList.add('pulse');
+                    }
+                }
+                
+                if (appState.gameState.timer <= 0) {
+                    endGame();
+                }
+            }, 1000);
+        }
+
+        function createGameRound() {
+            // Получаем случайный глагол
+            const allVerbs = getAllVerbs();
+            const randomVerb = allVerbs[Math.floor(Math.random() * allVerbs.length)];
+            appState.gameState.currentVerb = randomVerb;
+            
+            const questionTypes = [
+                {
+                    type: 'translation',
+                    question: `Как переводится глагол "${randomVerb.infinitive}"?`,
+                    correctAnswer: randomVerb.translation
+                },
+                {
+                    type: 'past_form',
+                    question: `Какая форма Past Simple у глагола "${randomVerb.infinitive}"?`,
+                    correctAnswer: randomVerb.past
+                },
+                {
+                    type: 'participle_form',
+                    question: `Какая форма Past Participle у глагола "${randomVerb.infinitive}"?`,
+                    correctAnswer: randomVerb.participle
+                },
+                {
+                    type: 'complete_form',
+                    question: `Заполните: ${randomVerb.infinitive} - ? - ${randomVerb.participle}`,
+                    correctAnswer: randomVerb.past
+                },
+                {
+                    type: 'sentence',
+                    question: `Выберите правильную форму для предложения: "Yesterday I ___ (${randomVerb.translation}) to the store."`,
+                    correctAnswer: randomVerb.past
+                }
+            ];
+            
+            const selectedType = questionTypes[Math.floor(Math.random() * questionTypes.length)];
+            
+            // Создаем неправильные варианты ответов
+            let options = [selectedType.correctAnswer];
+            
+            // Добавляем 3 неправильных варианта
+            while (options.length < 4) {
+                const randomOtherVerb = allVerbs[Math.floor(Math.random() * allVerbs.length)];
+                let wrongAnswer;
+                
+                switch(selectedType.type) {
+                    case 'translation':
+                        wrongAnswer = randomOtherVerb.translation;
+                        break;
+                    case 'past_form':
+                        wrongAnswer = randomOtherVerb.past;
+                        break;
+                    case 'participle_form':
+                        wrongAnswer = randomOtherVerb.participle;
+                        break;
+                    case 'complete_form':
+                        wrongAnswer = randomOtherVerb.past;
+                        break;
+                    case 'sentence':
+                        wrongAnswer = randomOtherVerb.past;
+                        break;
+                }
+                
+                if (!options.includes(wrongAnswer)) {
+                    options.push(wrongAnswer);
+                }
+            }
+            
+            // Перемешиваем варианты
+            options.sort(() => Math.random() - 0.5);
+            
+            // Отображаем вопрос и варианты
+            if (appState.gameState.type === 'speed') {
+                document.getElementById('speed-question').innerHTML = selectedType.question;
+                
+                const answersContainer = document.getElementById('speed-answers');
+                answersContainer.innerHTML = options.map((option, index) => `
+                    <div class="answer-card" onclick="selectGameAnswer(this, '${option.replace(/'/g, "\\'")}')">
+                        ${option}
+                    </div>
+                `).join('');
+            } else {
+                document.getElementById('choice-question').innerHTML = selectedType.question;
+                
+                const answersContainer = document.getElementById('choice-answers');
+                answersContainer.innerHTML = options.map((option, index) => `
+                    <div class="answer-card" onclick="selectGameAnswer(this, '${option.replace(/'/g, "\\'")}')">
+                        ${option}
+                    </div>
+                `).join('');
+            }
+            
+            appState.gameState.correctAnswer = selectedType.correctAnswer;
+            appState.gameState.selectedAnswer = null;
+            
+            updateGameUI();
+        }
+
+        function selectGameAnswer(element, answer) {
+            // Снимаем выделение со всех ответов
+            const allAnswers = document.querySelectorAll('.answer-card');
+            allAnswers.forEach(card => {
+                card.classList.remove('selected');
+            });
+            
+            // Выделяем выбранный ответ
+            element.classList.add('selected');
+            appState.gameState.selectedAnswer = answer;
+            
+            // В скоростном режиме сразу проверяем
+            if (appState.gameState.type === 'speed') {
+                setTimeout(() => checkGame(), 100);
+            } else {
+                // Активируем кнопку проверки
+                document.getElementById('check-game').disabled = false;
+            }
+        }
+
+        function checkGame() {
+            if (!appState.gameState.selectedAnswer) return;
+            
+            const isCorrect = appState.gameState.selectedAnswer === appState.gameState.correctAnswer;
+            
+            // Обновляем статистику
+            userData.totalAnswers++;
+            userData.totalGames++;
+            
+            if (isCorrect) {
+                appState.gameState.correctAnswers++;
+                appState.gameState.streak++;
+                appState.gameState.score += appState.gameState.type === 'speed' ? 20 : 10;
+                userData.correctAnswers++;
+                
+                showNotification('Правильно!', 'success');
+            } else {
+                appState.gameState.streak = 0;
+                appState.gameState.lives--;
+                
+                if (appState.gameState.type === 'speed') {
+                    appState.gameState.timer = Math.max(0, appState.gameState.timer - 5);
+                }
+                
+                showNotification('Неправильно!', 'error');
+            }
+            
+            // Показываем правильный ответ
+            const allAnswers = document.querySelectorAll('.answer-card');
+            allAnswers.forEach(card => {
+                if (card.textContent === appState.gameState.correctAnswer) {
+                    card.classList.add('correct');
+                }
+                if (card.textContent === appState.gameState.selectedAnswer && !isCorrect) {
+                    card.classList.add('incorrect');
+                }
+                card.style.pointerEvents = 'none';
+            });
+            
+            // Обновляем UI
+            updateGameUI();
+            
+            if (appState.gameState.type === 'choice') {
+                // Активируем кнопку "Далее" только в обычном режиме
+                document.getElementById('check-game').style.display = 'none';
+                document.getElementById('next-round').style.display = 'inline-flex';
+            } else {
+                // В скоростном режиме сразу следующий раунд
+                setTimeout(() => {
+                    if (appState.gameState.active) {
+                        appState.gameState.currentRound++;
+                        createGameRound();
+                        updateGameUI();
+                    }
+                }, 1000);
+            }
+            
+            // Если кончились жизни, заканчиваем игру
+            if (appState.gameState.lives <= 0) {
+                setTimeout(endGame, 1000);
+            }
+            
+            saveUserData();
+        }
+
+        function nextRound() {
+            appState.gameState.currentRound++;
+            
+            if (appState.gameState.currentRound > appState.gameState.totalRounds) {
+                endGame();
+                return;
+            }
+            
+            // Создаем новый раунд
+            createGameRound();
+            
+            // Сбрасываем кнопки
+            document.getElementById('check-game').style.display = 'inline-flex';
+            document.getElementById('check-game').disabled = true;
+            document.getElementById('next-round').style.display = 'none';
+            
+            updateGameUI();
+        }
+
+        function endGame() {
+            if (appState.gameState.timerInterval) {
+                clearInterval(appState.gameState.timerInterval);
+            }
+            
+            appState.gameState.active = false;
+            
+            // Добавляем опыт
+            const experience = Math.floor(appState.gameState.score / 2);
+            addExperience(experience);
+            
+            // Показываем результаты
+            showModal('Игра окончена!', `
+                <div style="text-align: center; padding: 20px 0;">
+                    <div style="font-size: 72px; color: var(--primary); margin-bottom: 20px;">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <h3 style="margin-bottom: 30px;">Результаты игры</h3>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin-bottom: 30px;">
+                        <div style="background: var(--light); padding: 15px; border-radius: var(--radius-md);">
+                            <div style="font-size: 24px; font-weight: 700; color: var(--primary);">
+                                ${appState.gameState.score}
+                            </div>
+                            <div style="font-size: 12px; color: var(--gray);">Очки</div>
+                        </div>
+                        <div style="background: var(--light); padding: 15px; border-radius: var(--radius-md);">
+                            <div style="font-size: 24px; font-weight: 700; color: ${appState.gameState.lives > 0 ? 'var(--success)' : 'var(--danger)'};">
+                                ${appState.gameState.lives}
+                            </div>
+                            <div style="font-size: 12px; color: var(--gray);">Жизни</div>
+                        </div>
+                        <div style="background: var(--light); padding: 15px; border-radius: var(--radius-md);">
+                            <div style="font-size: 24px; font-weight: 700; color: var(--warning);">
+                                ${appState.gameState.currentRound - 1}
+                            </div>
+                            <div style="font-size: 12px; color: var(--gray);">Раунды</div>
+                        </div>
+                        <div style="background: var(--light); padding: 15px; border-radius: var(--radius-md);">
+                            <div style="font-size: 24px; font-weight: 700; color: var(--success);">
+                                ${appState.gameState.streak}
+                            </div>
+                            <div style="font-size: 12px; color: var(--gray);">Серия</div>
+                        </div>
+                    </div>
+                    
+                    <div style="background: var(--light); padding: 20px; border-radius: var(--radius-md); margin-bottom: 30px;">
+                        <div style="font-size: 16px; margin-bottom: 10px;">Получено опыта:</div>
+                        <div style="font-size: 32px; font-weight: 700; color: var(--success);">
+                            +${experience} XP
+                        </div>
+                    </div>
+                    
+                    <button class="btn btn-primary" onclick="hideModal(); showGameMenu()">
+                        <i class="fas fa-home"></i> Меню игр
+                    </button>
+                </div>
+            `);
+            
+            saveUserData();
+            updateUI();
+        }
+
+        function updateGameUI() {
+            document.getElementById('game-score').textContent = appState.gameState.score;
+            document.getElementById('game-streak').textContent = appState.gameState.streak;
+            document.getElementById('game-lives').textContent = appState.gameState.lives;
+            
+            if (appState.gameState.type === 'speed') {
+                document.getElementById('game-round').textContent = appState.gameState.currentRound;
+            } else {
+                document.getElementById('game-round').textContent = `${appState.gameState.currentRound}/${appState.gameState.totalRounds}`;
+            }
+            
+            if (appState.gameState.type !== 'speed') {
+                document.getElementById('game-timer').textContent = appState.gameState.timer;
+            }
+        }
+
+        // ===== РЕЖИМ ТЕСТИРОВАНИЯ =====
+        function initTestMode() {
+            document.getElementById('start-test').style.display = 'inline-flex';
+            document.getElementById('submit-answer').style.display = 'none';
+            document.getElementById('next-question').style.display = 'none';
+            document.getElementById('test-feedback').style.display = 'none';
+            
+            appState.testState.active = false;
+            appState.testState.currentQuestion = 0;
+            appState.testState.score = 0;
+            appState.testState.selectedAnswer = null;
+            
+            updateTestUI();
+        }
+
+        function startTest() {
+            appState.testState.active = true;
+            appState.testState.questions = generateTestQuestions();
+            appState.testState.currentQuestion = 0;
+            appState.testState.score = 0;
+            appState.testState.selectedAnswer = null;
+            
+            document.getElementById('start-test').style.display = 'none';
+            document.getElementById('submit-answer').style.display = 'inline-flex';
+            document.getElementById('test-feedback').style.display = 'none';
+            
+            showTestQuestion(0);
+            updateTestUI();
+        }
+
+        function generateTestQuestions() {
+            const questions = [];
+            const allVerbs = getAllVerbs();
+            
+            for (let i = 0; i < appState.testState.totalQuestions; i++) {
+                const verb = allVerbs[Math.floor(Math.random() * allVerbs.length)];
+                let question, correctAnswer, options = [];
+                
+                // В зависимости от типа теста генерируем разные вопросы
+                switch(appState.testState.testType) {
+                    case 'translation':
+                        question = `Как переводится глагол "${verb.infinitive}"?`;
+                        correctAnswer = verb.translation;
+                        break;
+                    case 'forms':
+                        const formType = ['past', 'participle'][Math.floor(Math.random() * 2)];
+                        const formNames = {
+                            'past': 'Past Simple',
+                            'participle': 'Past Participle'
+                        };
+                        question = `Какая форма <strong>${formNames[formType]}</strong> у глагола "${verb.infinitive}"?`;
+                        correctAnswer = verb[formType];
+                        break;
+                    case 'sentences':
+                        const sentencePatterns = [
+                            `Yesterday I ___ (${verb.translation}) to the store.`,
+                            `I have never ___ (${verb.translation}) that before.`,
+                            `She ___ (${verb.translation}) the letter last week.`
+                        ];
+                        question = sentencePatterns[Math.floor(Math.random() * sentencePatterns.length)];
+                        correctAnswer = question.includes('never') ? verb.participle : verb.past;
+                        break;
+                    default: // mixed
+                        const questionTypes = [
+                            {
+                                type: 'translation',
+                                text: `Как переводится глагол "${verb.infinitive}"?`,
+                                answer: verb.translation
+                            },
+                            {
+                                type: 'past',
+                                text: `Какая форма Past Simple у глагола "${verb.infinitive}"?`,
+                                answer: verb.past
+                            },
+                            {
+                                type: 'participle',
+                                text: `Какая форма Past Participle у глагола "${verb.infinitive}"?`,
+                                answer: verb.participle
+                            },
+                            {
+                                type: 'complete',
+                                text: `Заполните: ${verb.infinitive} - ? - ${verb.participle}`,
+                                answer: verb.past
+                            }
+                        ];
+                        const selectedType = questionTypes[Math.floor(Math.random() * questionTypes.length)];
+                        question = selectedType.text;
+                        correctAnswer = selectedType.answer;
+                }
+                
+                options.push(correctAnswer);
+                
+                // Добавляем неправильные варианты
+                while (options.length < 4) {
+                    const randomVerb = allVerbs[Math.floor(Math.random() * allVerbs.length)];
+                    let wrongAnswer;
+                    
+                    if (appState.testState.testType === 'translation') {
+                        wrongAnswer = randomVerb.translation;
+                    } else if (appState.testState.testType === 'sentences') {
+                        wrongAnswer = question.includes('never') ? randomVerb.participle : randomVerb.past;
+                    } else {
+                        wrongAnswer = randomVerb[question.includes('Participle') ? 'participle' : 'past'];
+                    }
+                    
+                    if (!options.includes(wrongAnswer) && wrongAnswer !== correctAnswer) {
+                        options.push(wrongAnswer);
+                    }
+                }
+                
+                // Перемешиваем варианты
+                options.sort(() => Math.random() - 0.5);
+                
+                questions.push({
+                    verbId: verb.id,
+                    question: question,
+                    correctAnswer: correctAnswer,
+                    options: options,
+                    verb: verb
+                });
+            }
+            
+            return questions;
+        }
+
+        function showTestQuestion(index) {
+            if (index < 0 || index >= appState.testState.questions.length) return;
+            
+            appState.testState.currentQuestion = index;
+            const question = appState.testState.questions[index];
+            
+            // Обновляем вопрос
+            document.getElementById('test-question').innerHTML = question.question;
+            
+            // Создаем варианты ответов
+            const testContent = document.getElementById('test-content');
+            testContent.innerHTML = `
+                <div class="game-answers">
+                    ${question.options.map((option, i) => `
+                        <div class="answer-card" onclick="selectTestAnswer(${i}, '${option.replace(/'/g, "\\'")}')">
+                            ${option}
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+            
+            // Скрываем обратную связь
+            document.getElementById('test-feedback').style.display = 'none';
+            
+            // Обновляем прогресс
+            updateTestProgress();
+            
+            // Сбрасываем выбранный ответ
+            appState.testState.selectedAnswer = null;
+            document.getElementById('submit-answer').disabled = true;
+        }
+
+        function selectTestAnswer(index, answer) {
+            // Снимаем выделение со всех ответов
+            document.querySelectorAll('#test-content .answer-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            
+            // Выделяем выбранный ответ
+            const answerCards = document.querySelectorAll('#test-content .answer-card');
+            answerCards[index].classList.add('selected');
+            
+            appState.testState.selectedAnswer = answer;
+            document.getElementById('submit-answer').disabled = false;
+        }
+
+        function submitAnswer() {
+            const currentIndex = appState.testState.currentQuestion;
+            const question = appState.testState.questions[currentIndex];
+            
+            if (!appState.testState.selectedAnswer) return;
+            
+            const isCorrect = appState.testState.selectedAnswer === question.correctAnswer;
+            
+            // Обновляем статистику
+            userData.totalAnswers++;
+            userData.totalTests++;
+            
+            if (isCorrect) {
+                appState.testState.score++;
+                userData.correctAnswers++;
+                
+                document.getElementById('feedback-text').innerHTML = `<span style="color: var(--success);">Правильно!</span>`;
+            } else {
+                document.getElementById('feedback-text').innerHTML = `
+                    <span style="color: var(--danger);">Неправильно!</span> 
+                    Правильный ответ: <strong>${question.correctAnswer}</strong>
+                `;
+            }
+            
+            // Показываем обратную связь
+            const feedback = document.getElementById('test-feedback');
+            feedback.style.display = 'flex';
+            
+            // Показываем правильные/неправильные ответы
+            const answerCards = document.querySelectorAll('#test-content .answer-card');
+            answerCards.forEach(card => {
+                card.style.pointerEvents = 'none';
+                if (card.textContent === question.correctAnswer) {
+                    card.classList.add('correct');
+                }
+                if (card.textContent === appState.testState.selectedAnswer && !isCorrect) {
+                    card.classList.add('incorrect');
+                }
+            });
+            
+            // Обновляем кнопки
+            document.getElementById('submit-answer').style.display = 'none';
+            
+            if (currentIndex === appState.testState.questions.length - 1) {
+                document.getElementById('next-question').innerHTML = '<i class="fas fa-flag-checkered"></i> Завершить тест';
+            }
+            document.getElementById('next-question').style.display = 'inline-flex';
+            
+            saveUserData();
+            updateTestProgress();
+        }
+
+        function nextTestQuestion() {
+            const nextIndex = appState.testState.currentQuestion + 1;
+            
+            if (nextIndex < appState.testState.questions.length) {
+                showTestQuestion(nextIndex);
+                document.getElementById('submit-answer').style.display = 'inline-flex';
+                document.getElementById('submit-answer').disabled = true;
+                document.getElementById('next-question').style.display = 'none';
+                document.getElementById('test-feedback').style.display = 'none';
+            } else {
+                // Завершаем тест
+                completeTest();
+            }
+        }
+
+        function completeTest() {
+            const score = appState.testState.score;
+            const total = appState.testState.totalQuestions;
+            const accuracy = Math.round((score / total) * 100);
+            const experience = score * 10;
+            
+            addExperience(experience);
+            
+            let resultMessage = '';
+            if (accuracy >= 90) resultMessage = 'Отличный результат!';
+            else if (accuracy >= 70) resultMessage = 'Хороший результат!';
+            else if (accuracy >= 50) resultMessage = 'Неплохо, но можно лучше!';
+            else resultMessage = 'Нужно больше практики!';
+            
+            showModal('Тест завершен!', `
+                <div style="text-align: center; padding: 20px 0;">
+                    <div style="font-size: 72px; color: var(--primary); margin-bottom: 20px;">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3 style="margin-bottom: 30px;">Результаты теста</h3>
+                    
+                    <div style="background: var(--light); padding: 30px; border-radius: var(--radius-lg); margin-bottom: 30px;">
+                        <div style="font-size: 48px; font-weight: 700; color: var(--primary); margin-bottom: 10px;">
+                            ${score}/${total}
+                        </div>
+                        <div style="font-size: 24px; color: var(--gray); margin-bottom: 20px;">
+                            ${accuracy}% правильных ответов
+                        </div>
+                        
+                        <div style="height: 20px; background: var(--gray-light); border-radius: 10px; overflow: hidden; margin-bottom: 30px;">
+                            <div style="height: 100%; width: ${accuracy}%; background: var(--primary);"></div>
+                        </div>
+                        
+                        <div style="font-size: 18px; font-weight: 600; color: var(--dark); margin-bottom: 10px;">
+                            ${resultMessage}
+                        </div>
+                        
+                        <div style="font-size: 18px; color: var(--success);">
+                            Получено опыта: +${experience} XP
+                        </div>
+                    </div>
+                    
+                    <button class="btn btn-primary" onclick="hideModal(); initTestMode()">
+                        <i class="fas fa-redo"></i> Пройти еще раз
+                    </button>
+                </div>
+            `);
+            
+            saveUserData();
+            updateUI();
+            initTestMode();
+        }
+
+        function updateTestProgress() {
+            const progress = ((appState.testState.currentQuestion + 1) / appState.testState.totalQuestions) * 100;
+            document.getElementById('test-progress').style.width = `${progress}%`;
+            document.getElementById('progress-text').textContent = `${Math.round(progress)}%`;
+            
+            document.getElementById('current-question').textContent = appState.testState.currentQuestion + 1;
+            document.getElementById('total-questions').textContent = appState.testState.totalQuestions;
+        }
+
+        function updateTestUI() {
+            updateTestProgress();
+        }
+
+        // ===== НАСТРОЙКИ =====
+        function saveSettings() {
+            userData.username = document.getElementById('username-input').value;
+            userData.dailyGoal = parseInt(document.getElementById('daily-goal').value);
+            
+            saveUserData();
+            updateUI();
+            showNotification('Настройки сохранены', 'success');
+        }
+
+        // ===== ОБНОВЛЕНИЕ ИНТЕРФЕЙСА =====
+        function updateUI() {
+            // Заголовок
+            document.getElementById('header-learned').textContent = `${userData.learnedVerbs.length}/50`;
+            document.getElementById('header-streak').textContent = userData.streakDays || '0';
+            document.getElementById('header-accuracy').textContent = userData.totalAnswers > 0 
+                ? `${Math.round((userData.correctAnswers / userData.totalAnswers) * 100)}%`
+                : '0%';
+            document.getElementById('header-time').textContent = Math.floor(userData.totalTime / 60);
+            
+            // Профиль
+            document.getElementById('username').textContent = userData.username;
+            document.getElementById('user-level').textContent = `Уровень ${userData.level}`;
+            document.getElementById('user-avatar').textContent = userData.username.charAt(0).toUpperCase();
+            
+            // Статистика
+            document.getElementById('stats-learned').textContent = `${userData.learnedVerbs.length}/50`;
+            document.getElementById('stats-time').textContent = Math.floor(userData.totalTime / 60);
+            document.getElementById('stats-tests').textContent = userData.totalTests;
+            document.getElementById('stats-accuracy').textContent = userData.totalAnswers > 0 
+                ? `${Math.round((userData.correctAnswers / userData.totalAnswers) * 100)}%`
+                : '0%';
+            
+            // Настройки
+            document.getElementById('username-input').value = userData.username;
+            document.getElementById('daily-goal').value = userData.dailyGoal;
+        }
+
+        // ===== ГЛОБАЛЬНЫЕ ФУНКЦИИ =====
+        window.switchMode = switchMode;
+        window.filterVerbs = filterVerbs;
+        window.changePage = changePage;
+        window.toggleMarkVerb = toggleMarkVerb;
+        window.markAsLearned = markAsLearned;
+        window.selectGameType = selectGameType;
+        window.showGameMenu = showGameMenu;
+        window.startGame = startGame;
+        window.checkGame = checkGame;
+        window.nextRound = nextRound;
+        window.selectGameAnswer = selectGameAnswer;
+        window.startTest = startTest;
+        window.selectTestAnswer = selectTestAnswer;
+        window.submitAnswer = submitAnswer;
+        window.nextTestQuestion = nextTestQuestion;
+        window.saveSettings = saveSettings;
+        window.resetProgress = resetProgress;
+        window.showProfileModal = showProfileModal;
+        window.showAboutModal = showAboutModal;
+        window.hideModal = hideModal;
+
+        // Автоматическое обновление времени обучения
+        setInterval(() => {
+            userData.totalTime++;
+            if (userData.totalTime % 60 === 0) {
+                saveUserData();
+                updateUI();
+            }
+        }, 1000);
+    </script>
+</body>
+</html>
